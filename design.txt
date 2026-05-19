@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ilan Nur Intan — Experimental Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --bg:#fff6f8;
+    --dark:#161214;
+    --pink:#ff7ea8;
+    --soft-pink:#ffd4e2;
+    --light:#ffffff;
+    --gray:#736b72;
+    --card:#1f1a1d;
+    --gradient:linear-gradient(135deg,#ff8fb1,#ffbfd3,#ffe7ef);
+}
+
+body{
+    font-family:'Space Grotesk',sans-serif;
+    background:var(--bg);
+    color:var(--dark);
+    overflow-x:hidden;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+/* NAV */
+
+nav{
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:30px 8%;
+    position:fixed;
+    top:0;
+    z-index:1000;
+    backdrop-filter:blur(12px);
+    background:rgba(255,255,255,0.3);
+}
+
+.logo{
+    font-family:'Syne',sans-serif;
+    font-size:1.4rem;
+    font-weight:800;
+}
+
+nav ul{
+    display:flex;
+    gap:30px;
+    list-style:none;
+}
+
+nav a{
+    text-decoration:none;
+    color:var(--dark);
+    font-weight:600;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:var(--pink);
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    display:grid;
+    grid-template-columns:1.2fr 0.8fr;
+    align-items:center;
+    padding:140px 8% 100px;
+    gap:50px;
+    position:relative;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:var(--gradient);
+    border-radius:50%;
+    top:-120px;
+    right:-100px;
+    filter:blur(80px);
+    opacity:0.7;
+}
+
+.hero-left{
+    z-index:2;
+}
+
+.tag{
+    display:inline-block;
+    padding:10px 18px;
+    background:#fff;
+    border-radius:50px;
+    font-size:0.9rem;
+    margin-bottom:25px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.08);
+}
+
+.hero h1{
+    font-family:'Syne',sans-serif;
+    font-size:clamp(4rem,10vw,8rem);
+    line-height:0.9;
+    margin-bottom:30px;
+    font-weight:800;
+}
+
+.hero h1 span{
+    color:var(--pink);
+}
+
+.hero p{
+    max-width:600px;
+    font-size:1.1rem;
+    color:var(--gray);
+    line-height:1.8;
+    margin-bottom:40px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:16px 30px;
+    border-radius:100px;
+    border:none;
+    cursor:pointer;
+    font-weight:700;
+    text-decoration:none;
+    transition:0.4s;
+}
+
+.btn-primary{
+    background:var(--dark);
+    color:white;
+}
+
+.btn-primary:hover{
+    transform:translateY(-5px);
+    background:var(--pink);
+}
+
+.btn-outline{
+    border:2px solid var(--dark);
+    color:var(--dark);
+}
+
+.btn-outline:hover{
+    background:var(--dark);
+    color:white;
+}
+
+.hero-right{
+    position:relative;
+    z-index:2;
+}
+
+.floating-card{
+    background:rgba(255,255,255,0.7);
+    backdrop-filter:blur(12px);
+    border-radius:30px;
+    padding:30px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.08);
+    transform:rotate(-6deg);
+    transition:0.5s;
+}
+
+.floating-card:hover{
+    transform:rotate(0deg) scale(1.03);
+}
+
+.code{
+    background:#151216;
+    color:#ffd8e6;
+    padding:20px;
+    border-radius:20px;
+    font-size:0.9rem;
+    overflow:auto;
+}
+
+section{
+    padding:120px 8%;
+}
+
+/* SECTION TITLE */
+
+.section-title{
+    font-family:'Syne',sans-serif;
+    font-size:clamp(2rem,5vw,4rem);
+    margin-bottom:60px;
+}
+
+/* PROJECTS */
+
+.projects{
+    background:var(--dark);
+    color:white;
+    position:relative;
+}
+
+.project-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.project-card{
+    background:#211c1f;
+    border-radius:30px;
+    overflow:hidden;
+    position:relative;
+    transition:0.5s;
+    min-height:350px;
+    cursor:pointer;
+}
+
+.project-card:hover{
+    transform:translateY(-10px) rotate(-1deg);
+}
+
+.project-image{
+    height:220px;
+    background:var(--gradient);
+    position:relative;
+    overflow:hidden;
+}
+
+.project-image::before{
+    content:"";
+    position:absolute;
+    width:200px;
+    height:200px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.3);
+    top:-60px;
+    right:-50px;
+}
+
+.project-content{
+    padding:25px;
+}
+
+.project-content h3{
+    font-size:1.4rem;
+    margin-bottom:12px;
+}
+
+.project-content p{
+    color:#c3b9bf;
+    line-height:1.7;
+}
+
+/* SKILLS */
+
+.skills-layout{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+    align-items:center;
+}
+
+.skills-text p{
+    line-height:1.9;
+    color:var(--gray);
+    font-size:1.05rem;
+}
+
+.skills-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.skill{
+    background:white;
+    padding:30px;
+    border-radius:30px;
+    transition:0.4s;
+    box-shadow:0 10px 30px rgba(0,0,0,0.05);
+}
+
+.skill:hover{
+    transform:translateY(-10px);
+    background:var(--pink);
+    color:white;
+}
+
+.skill h4{
+    font-size:1.2rem;
+    margin-top:15px;
+}
+
+/* PLAYGROUND */
+
+.playground{
+    background:linear-gradient(135deg,#ffe5ee,#fff);
+}
+
+.play-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+}
+
+.play-card{
+    background:white;
+    border-radius:30px;
+    padding:35px;
+    min-height:260px;
+    position:relative;
+    overflow:hidden;
+    transition:0.4s;
+}
+
+.play-card:hover{
+    transform:scale(1.03) rotate(-1deg);
+}
+
+.play-card::after{
+    content:"";
+    position:absolute;
+    width:180px;
+    height:180px;
+    background:var(--soft-pink);
+    border-radius:50%;
+    right:-50px;
+    bottom:-50px;
+}
+
+.play-card h3{
+    font-size:1.5rem;
+    margin-bottom:15px;
+    position:relative;
+    z-index:2;
+}
+
+.play-card p{
+    line-height:1.8;
+    color:var(--gray);
+    position:relative;
+    z-index:2;
+}
+
+/* FOOTER */
+
+footer{
+    padding:80px 8%;
+    background:var(--dark);
+    color:white;
+    text-align:center;
+}
+
+footer h2{
+    font-family:'Syne',sans-serif;
+    font-size:3rem;
+    margin-bottom:20px;
+}
+
+footer p{
+    color:#d6c6ce;
+    margin-bottom:30px;
+}
+
+.socials{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.socials a{
+    color:white;
+    text-decoration:none;
+    padding:12px 22px;
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:100px;
+    transition:0.3s;
+}
+
+.socials a:hover{
+    background:var(--pink);
+    border-color:var(--pink);
+}
+
+/* FLOATING SHAPES */
+
+.shape{
+    position:absolute;
+    border-radius:50%;
+    opacity:0.2;
+    animation:float 8s infinite ease-in-out;
+}
+
+.shape1{
+    width:120px;
+    height:120px;
+    background:var(--pink);
+    top:20%;
+    left:-40px;
+}
+
+.shape2{
+    width:90px;
+    height:90px;
+    background:#ffb4ca;
+    bottom:10%;
+    right:5%;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0px);
+    }
+    50%{
+        transform:translateY(-20px);
+    }
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+    .hero{
+        grid-template-columns:1fr;
+    }
+
+    .skills-layout,
+    .play-grid{
+        grid-template-columns:1fr;
+    }
+
+    nav ul{
+        display:none;
+    }
+
+    .hero h1{
+        font-size:4rem;
+    }
+}
+
+@media(max-width:600px){
+
+    section{
+        padding:90px 6%;
+    }
+
+    .hero{
+        padding:120px 6% 80px;
+    }
+
+    .hero h1{
+        font-size:3rem;
+    }
+
+    .section-title{
+        font-size:2.5rem;
+    }
+
+    .floating-card{
+        transform:none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">ILAN ✦</div>
+
+    <ul>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#playground">Playground</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="shape shape1"></div>
+    <div class="shape shape2"></div>
+
+    <div class="hero-left">
+        <div class="tag">Designer × Developer × Creative Builder</div>
+
+        <h1>
+            ILAN<br>
+            <span>NUR INTAN</span>
+        </h1>
+
+        <p>
+            Experimental portfolio blending bold visual design,
+            playful interfaces, creative coding, and AI-powered
+            ideas into one immersive digital playground.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#projects" class="btn btn-primary">View Projects</a>
+            <a href="#playground" class="btn btn-outline">Explore Lab</a>
+        </div>
+    </div>
+
+    <div class="hero-right">
+        <div class="floating-card">
+
+            <div class="code">
+<pre>
+const ilan = {
+    role: ["Designer", "Developer"],
+    loves: ["UI/UX", "AI", "Creative Code"],
+    energy: "Soft Pink Chaos ✨"
+}
+</pre>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section class="projects" id="projects">
+
+    <h2 class="section-title">
+        Selected Projects
+    </h2>
+
+    <div class="project-grid">
+
+        <div class="project-card">
+            <div class="project-image"></div>
+
+            <div class="project-content">
+                <h3>AI Visual Generator</h3>
+                <p>
+                    Creative AI experimentation platform for generating
+                    futuristic visuals and interactive design concepts.
+                </p>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-image"></div>
+
+            <div class="project-content">
+                <h3>Experimental Dashboard</h3>
+                <p>
+                    A bold asymmetric dashboard interface mixing playful
+                    interactions with smooth transitions and motion.
+                </p>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-image"></div>
+
+            <div class="project-content">
+                <h3>Creative Portfolio System</h3>
+                <p>
+                    Personal branding experience combining editorial
+                    layouts, code aesthetics, and storytelling.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+    <div class="skills-layout">
+
+        <div class="skills-text">
+            <h2 class="section-title">
+                Skills & Motion
+            </h2>
+
+            <p>
+                I create interfaces that feel expressive, modern,
+                and emotionally engaging. My workflow combines
+                front-end development, visual storytelling,
+                UI/UX experimentation, and creative AI tools.
+            </p>
+        </div>
+
+        <div class="skills-grid">
+
+            <div class="skill">
+                <div style="font-size:2rem;">🎨</div>
+                <h4>UI Design</h4>
+            </div>
+
+            <div class="skill">
+                <div style="font-size:2rem;">💻</div>
+                <h4>Frontend Dev</h4>
+            </div>
+
+            <div class="skill">
+                <div style="font-size:2rem;">🤖</div>
+                <h4>AI Experiments</h4>
+            </div>
+
+            <div class="skill">
+                <div style="font-size:2rem;">✨</div>
+                <h4>Creative Motion</h4>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PLAYGROUND -->
+
+<section class="playground" id="playground">
+
+    <h2 class="section-title">
+        Playground / Lab
+    </h2>
+
+    <div class="play-grid">
+
+        <div class="play-card">
+            <h3>Neural Canvas</h3>
+
+            <p>
+                AI-generated artwork experiments combining
+                prompts, animation, and generative visuals.
+            </p>
+        </div>
+
+        <div class="play-card">
+            <h3>Motion UI Sandbox</h3>
+
+            <p>
+                Interactive motion playground exploring fluid
+                transitions, hover systems, and immersive layouts.
+            </p>
+        </div>
+
+        <div class="play-card">
+            <h3>Creative Code Tools</h3>
+
+            <p>
+                Mini projects and utilities built with HTML,
+                CSS, JavaScript, and experimental interactions.
+            </p>
+        </div>
+
+        <div class="play-card">
+            <h3>Future Concepts</h3>
+
+            <p>
+                Unreleased visual concepts and interface ideas
+                inspired by digital fashion and cyber aesthetics.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer id="contact">
+
+    <h2>Let's Build Something Weird ✨</h2>
+
+    <p>
+        Open for creative collaborations, experimental projects,
+        and digital experiences.
+    </p>
+
+    <div class="socials">
+        <a href="#">Instagram</a>
+        <a href="#">GitHub</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">Email</a>
+    </div>
+
+</footer>
+
+</body>
+</html>
